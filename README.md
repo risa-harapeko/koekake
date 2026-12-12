@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ひとこと言い換え帳
 
-## Getting Started
+イラっとした瞬間に、ママが片手で開いて、子どもへの言い換えを見つけるアプリです。
 
-First, run the development server:
+公開ページ：https://koekake-mu.vercel.app/
+
+<p>
+  <img src="docs/screenshots/home.png" alt="ホーム画面。朝の支度、ごはんなど6つの場面のボタンが縦に並んでいる" width="260">
+  <img src="docs/screenshots/situation.png" alt="朝の支度の画面。言い換えが大きな文字で1つ表示され、下に「ほかの言い方」ボタンがある" width="260">
+</p>
+
+## できること
+
+- **場面を選ぶ**：朝の支度、ごはん、お風呂、寝る前、片付け、お出かけ前の6つから選べます。
+- **言い換えを見る**：子どもへの言い換えが、大きな文字で1つ表示されます。開くたびにランダムで選ばれます。
+- **ほかの言い方を出す**：一巡するまで重複せず、同じ文が続けて出ることもありません。
+
+ログイン、広告、アクセス解析はありません。データの保存もしません。
+
+## 工夫したところ
+
+- **片手で使える**：文字を大きくし、ボタンは画面の下側に寄せました。
+- **ランダムはスマホ側で選ぶ**：ページは前もって作り、言い換えはブラウザに届いてから選びます。
+- **ルールは画面と分けてテスト**：次の言い換えを選ぶ処理（`src/lib/pickPhrase.ts`）は、Vitest で確かめています。
+
+## 使った技術
+
+- TypeScript
+- Next.js 16（App Router）／ React 19
+- Tailwind CSS 4
+- Vitest ／ ESLint
+- Vercel
+
+データベースは使っていません。
+
+## 手元で動かす
+
+Node.js 22.12 以上（または 24、26 以上）が必要です。
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで http://localhost:3000 を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 確認のコマンド
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test           # 単体テスト
+npm run lint       # ESLint
+npm run build      # 本番ビルド
+npx tsc --noEmit   # 型チェック
+```
 
-## Learn More
+## フォルダの構成
 
-To learn more about Next.js, take a look at the following resources:
+| 場所 | 内容 |
+|---|---|
+| `src/app/` | 画面（ホーム、場面ページ、見つかりません） |
+| `src/components/` | 画面の部品 |
+| `src/data/` | 場面と言い換えのデータ |
+| `src/lib/` | 画面と切り離した処理とテスト |
+| `requirements.md` | 要件定義書 |
+| `docs/` | つまずきの記録など |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## これからのアイディア
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+お気に入り、自分の言い換えの追加、言い方の一言ポイントなどを考えています（詳しくは `requirements.md`）。
